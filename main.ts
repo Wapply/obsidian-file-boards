@@ -70,8 +70,7 @@ export default class FileBoardsPlugin extends Plugin {
 		let leaf: WorkspaceLeaf | null = existing[0] ?? null;
 
 		if (!leaf) {
-			leaf = workspace.getRightLeaf(false);
-			if (!leaf) return;
+			leaf = workspace.getLeaf('tab');
 			await leaf.setViewState({ type: VIEW_TYPE_FILE_BOARDS, active: true });
 		}
 
