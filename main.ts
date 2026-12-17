@@ -51,8 +51,8 @@ export default class FileBoardsPlugin extends Plugin {
 		});
 
 		this.addCommand({
-			id: 'open-file-boards',
-			name: 'Open file boards',
+			id: 'open-board',
+			name: 'Open board',
 			callback: () => {
 				void this.activateView();
 			},
@@ -86,7 +86,8 @@ export default class FileBoardsPlugin extends Plugin {
 	}
 
 	async loadSettings(): Promise<void> {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+		const data = (await this.loadData()) as Partial<CardBoardPluginSettings> | null;
+		this.settings = Object.assign({}, DEFAULT_SETTINGS, data);
 	}
 
 	async saveSettings(): Promise<void> {
