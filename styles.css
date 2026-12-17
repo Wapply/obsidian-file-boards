@@ -1,144 +1,181 @@
-.board-container {
-    display: flex;
-    flex-basis: auto;
-    gap: 10px;
-    padding: 10px;
+.fb-board-container {
+	padding: 12px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
 }
 
-.folder-container {
-    margin-bottom: 10px;
+.fb-folder-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.folder-header {
-    font-size: 1.2em;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.fb-folder-name {
+	font-size: var(--font-ui-large);
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
 }
 
-.folder-card .folder-title {
-  font-weight: bold;
-  text-decoration: underline;
-  text-align: center;
-  margin-block: auto;
-  padding: 10px;
+.fb-back-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px 8px;
+	border-radius: var(--radius-s);
+	cursor: pointer;
 }
 
-.notes-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+.fb-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
 }
 
-.card {
-  background: #3e3e3e;
-  padding: 10px;
-  margin: 0px;
-  cursor: pointer;
-  transition: transform 0.2s;
-  /* Removed width and max-width from card img */
-  display: flex;
-  flex-basis: auto;
-  align-items: center;
-  justify-content: center; /* Center content vertically */
-  position: relative;
-  overflow: hidden; /* Hide content that overflows */
+.fb-empty {
+	color: var(--text-muted);
+	font-style: italic;
+	padding: 16px 0;
 }
 
-.card-title {
-  text-align: center;
-  position: absolute; /* Position title within the card */
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%); /* Center the title */
-  z-index: 1; /* Ensure title is above the image */
-  width: 100%; /* Allow title to take up full card width */
-  padding: 10px; /* Optional padding for better readability */
+.fb-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	overflow: hidden;
+	cursor: pointer;
+	transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.config-button {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    background: #ff9800;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    font-size: 1em;
-    padding: 5px;
-    border-radius: 50%;
-    display: none;
+.fb-card:hover {
+	transform: translateY(-2px);
+	border-color: var(--interactive-accent);
+	box-shadow: var(--shadow-s);
 }
 
-.card:hover .config-button {
-    display: block;
+.fb-folder-card {
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 14px;
+	text-align: center;
 }
 
-.back-button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1.2em;
+.fb-folder-icon {
+	color: var(--interactive-accent);
 }
 
-/* Image and Buttons Wrapper */
-.image-buttons-wrapper {
-    display: flex;
-    flex-direction: column;  /* Stack image and buttons vertically */
-    align-items: center;      /* Center horizontally */
-    width: 200px;
-    height: 200px;             /* Adjust wrapper width as needed */ 
-  }
-  
-  .image-container img {
-    width: 100%;
-    /* height is not specified, allowing it to adjust based on width and aspect ratio */
-    object-fit: crop;
-  }
+.fb-folder-icon svg {
+	width: 32px;
+	height: 32px;
+}
 
-  .card video { /* Example styles for video thumbnails */
-    width: 100%;
-    height: 150px; /* Adjust as needed */
-  }
-  
-  .buttons-container {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-  }
-  
-  .nav-button {
-    width: 50%; 
-    /* height: 100%;  Remove this line! */ 
-    background-color: rgba(0, 0, 0, 0.5); 
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease; 
-  
-    /* (Optional) Add padding or adjust font-size */
-    padding: 10px 0; /* Example padding */ 
-  }
-  
-  .nav-button:hover {
-    background-color: rgba(0, 0, 0, 0.7); /* Darker on hover */
-  }
-  
-  .prev-button {
-    padding: 10px;
-    left: 15px;
-  }
-  
-  .next-button {
-    padding: 10px;
-    right: 15px;
-  }
-  
-  .set-button {
-    width: 100%;
-    padding: 10px;
-    background-color: #555;
-    border: none;
-    cursor: pointer;
-    margin-top: 5px;
-  }
+.fb-folder-title {
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+	word-break: break-word;
+}
+
+.fb-folder-count {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.fb-note-card:not(.fb-has-thumb) {
+	padding: 12px;
+	gap: 8px;
+}
+
+.fb-note-title {
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+	border-bottom: 1px solid var(--background-modifier-border);
+	padding-bottom: 6px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fb-note-snippet {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	line-height: 1.4;
+	overflow: hidden;
+}
+
+.fb-thumb-media {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.fb-card-overlay {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 20px 10px 8px;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+	color: #ffffff;
+	font-weight: var(--font-semibold);
+	font-size: var(--font-ui-small);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fb-config-button {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 50%;
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border: none;
+	cursor: pointer;
+}
+
+.fb-card:hover .fb-config-button {
+	display: inline-flex;
+}
+
+.fb-modal-image-wrap {
+	display: flex;
+	justify-content: center;
+	margin-bottom: 12px;
+}
+
+.fb-modal-image {
+	max-width: 100%;
+	max-height: 360px;
+	object-fit: contain;
+	border-radius: var(--radius-s);
+}
+
+.fb-modal-nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.fb-modal-counter {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.fb-modal-set-btn {
+	width: 100%;
+}
