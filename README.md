@@ -1,31 +1,38 @@
 <h1 align="center">File Boards</h1>
 <p align="center">
-  Browse your Obsidian vault folders and notes as visual cards with image/video thumbnails and text previews.
+  Turn your Obsidian folders, notes, images, videos, and audio into a visual Masonry card board.
 </p>
 
 <p align="center">
-  <img src="./assets/demo.gif" alt="File Boards demo" width="760" />
+  <img src="./assets/demo.gif" alt="File Boards demo" width="820" />
 </p>
 
 ## Features
 
-- **Visual card grid**: View folders and Markdown notes as clean, theme-aware cards.
-- **Image & video thumbnails**: Automatically uses embedded images or videos as card covers, or shows a clean text snippet when a note has no media.
-- **Thumbnail picker**: Hover any media card and click the image button to choose which embedded image is used as the cover.
-- **Folder navigation**: Click folders to browse inside them and use the back button to return.
-- **Live sync**: Automatically refreshes when notes or folders are created, renamed, or deleted.
-- **Customizable layout**: Configure card width, card height, and whether notes open in a new tab.
+- **Masonry card layout**: Responsive multi-column grid (`1–6` columns) that adapts cleanly to both Dark and Light Obsidian themes.
+- **Rich note & media cards**: Displays embedded image/video/audio thumbnails, 2-line content snippets, `#tags` chips, and optional creation/modification dates.
+- **Live search**: Filter cards in real time by filename or note content directly from the board header.
+- **Drag & drop**: Reorder cards freely in **Custom** mode, or drag any file/folder onto a folder card to move it.
+- **Pin to top**: Right-click any file card to pin it to the top of the board with a pin badge.
+- **Custom thumbnails**: Choose an embedded image or set a custom thumbnail path for both notes and folders, and switch between **Header (cover)** and **Full background** display modes.
+- **Auto sorting & media filters**: Toggle alphabetical sorting, group by file type (Folders → Notes → Images → Videos → Audio → Other), and show/hide specific media types.
+- **History navigation**: Navigate Back, Forward, and Home via header buttons, commands, or mouse buttons 4/5.
 
 ## Usage
 
-1. Click the **Open file boards** grid icon in the ribbon, or run **File Boards: Open file boards** from the Command Palette.
-2. Click any folder card to open it, or click any note card to view the note.
+1. Click the **Open board** grid icon in the ribbon, or run **File Boards: Open board** from the Command Palette.
+2. Click any folder card to browse inside it, or click any note/media card to open it.
+3. Right-click any card to pin, rename, delete, or set a custom thumbnail.
 
 ## Settings
 
-- **Open note in new tab**: Choose whether clicking a note card opens it in a new tab or reuses the active tab.
-- **Card width**: Width of each card in pixels (`100`–`400`).
-- **Card height**: Height of each card in pixels (`100`–`400`).
+- **Open note in new tab**: Open clicked notes in a new tab instead of reusing the current tab.
+- **Columns**: Number of Masonry columns (`1–6`).
+- **Thumbnail mode**: `Header (cover)` or `Full background (low opacity)`.
+- **Auto-sorting defaults**: Sort alphabetically and/or group by file type.
+- **Media visibility**: Toggle visibility of other files, images, videos, and audio.
+- **Show dates**: Display creation and modification dates on cards.
+- **Reset to defaults**: Restore all settings via confirmation modal.
 
 ## Support
 

@@ -1,7 +1,7 @@
 {
 	"id": "file-boards",
 	"name": "File Boards",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"description": "Displays notes as cards/pins on a board for easy visualization.",
 	"author": "Wapply",
 	"authorUrl": "https://github.com/Wapply",
